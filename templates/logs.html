@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOC Logs</title>
+    <meta http-equiv="refresh" content="3">
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        a {
+            color: #60a5fa;
+            margin-right: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #1e293b;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        tr:hover {
+            background-color: #1e293b;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 SOC Logs</h1>
+
+<a href="/">Dashboard</a>
+<a href="/logs">Logs</a>
+<a href="/alerts">Alerts</a>
+
+<br><br>
+
+
+<form action="/delete_logs" method="POST" 
+      onsubmit="return confirm('Delete ALL logs?');">
+    <button style="background:#ef4444;color:white;padding:10px;border:none;border-radius:6px;">
+        🗑️ Delete All Logs
+    </button>
+</form>
+
+
+<table>
+    <tr>
+        <th>Time</th>
+        <th>IP</th>
+        <th>Event</th>
+        <th>User</th>
+        <th>Action</th> <!-- ✅ correct place -->
+    </tr>
+
+    {% for log in logs %}
+    <tr>
+        <td>{{ log.get('timestamp') }}</td>
+        <td>{{ log.get('ip') }}</td>
+        <td>{{ log.get('event') }}</td>
+        <td>{{ log.get('username') }}</td>
+
+        
+        <td>
+            <form action="/delete_log/{{ log._id }}" method="POST"
+                  onsubmit="return confirm('Delete this log?');">
+                <button style="background:#ef4444;color:white;border:none;padding:5px;border-radius:4px;">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

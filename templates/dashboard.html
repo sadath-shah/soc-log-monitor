@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOC Dashboard</title>
+    <meta http-equiv="refresh" content="3">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        a {
+            color: #60a5fa;
+            margin-right: 15px;
+            text-decoration: none;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .card p {
+            margin-top: 8px;
+            color: #94a3b8;
+        }
+
+        .chart-container {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+        }
+
+        canvas {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 SOC Dashboard</h1>
+
+<a href="/">Dashboard</a>
+<a href="/logs">Logs</a>
+<a href="/alerts">Alerts</a>
+
+<!-- Cards -->
+<div class="container">
+
+    <div class="card">
+        <h2>{{ total_logs }}</h2>
+        <p>Total Logs</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ total_alerts }}</h2>
+        <p>Total Alerts</p>
+    </div>
+
+    <div class="card">
+        <h2 style="color:#ef4444;">{{ failed_logins }}</h2>
+        <p>Failed Logins</p>
+    </div>
+
+    <div class="card">
+        <h2>{{ unique_ips }}</h2>
+        <p>Unique IPs</p>
+    </div>
+
+</div>
+
+<!-- Graph -->
+<div class="chart-container">
+    <canvas id="attackChart" width="800" height="300"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('attackChart').getContext('2d');
+
+const attackChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ times | tojson }},
+        datasets: [{
+            label: 'Failed Login Attempts',
+            data: Array({{ times|length }}).fill(1),
+            borderColor: '#ef4444',
+            backgroundColor: 'rgba(239,68,68,0.2)',
+            tension: 0.3,
+            fill: true
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#e2e8f0'
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: '#94a3b8' }
+            },
+            y: {
+                ticks: { color: '#94a3b8' }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SOC Alerts</title>
+    <meta http-equiv="refresh" content="3">
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: #f87171;
+        }
+
+        a {
+            color: #60a5fa;
+            margin-right: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #1e293b;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        tr:hover {
+            background-color: #1e293b;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .high { color: #ef4444; }
+        .medium { color: #facc15; }
+        .low { color: #22c55e; }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🚨 Security Alerts</h1>
+
+<a href="/">Dashboard</a>
+<a href="/logs">Logs</a>
+<a href="/alerts">Alerts</a>
+
+<br><br>
+
+
+<form action="/delete_alerts" method="POST" 
+      onsubmit="return confirm('Delete ALL alerts?');">
+    <button style="background:#ef4444;color:white;padding:10px;border:none;border-radius:6px;">
+        🗑️ Delete All Alerts
+    </button>
+</form>
+
+
+<table>
+    <tr>
+        <th>Type</th>
+        <th>IP</th>
+        <th>Count</th>
+        <th>Severity</th>
+        <th>Time</th>
+        <th>Action</th> <!-- ✅ added -->
+    </tr>
+
+    {% for alert in alerts %}
+    <tr>
+        <td>{{ alert.get('type') }}</td>
+        <td>{{ alert.get('ip') }}</td>
+        <td>{{ alert.get('count') }}</td>
+
+        <td>
+            <span class="badge 
+                {% if alert.get('severity') == 'high' %}high
+                {% elif alert.get('severity') == 'medium' %}medium
+                {% else %}low{% endif %}">
+                {{ alert.get('severity') }}
+            </span>
+        </td>
+
+        <td>{{ alert.get('timestamp') }}</td>
+
+        
+        <td>
+            <form action="/delete_alert/{{ alert._id }}" method="POST"
+                  onsubmit="return confirm('Delete this alert?');">
+                <button style="background:#ef4444;color:white;border:none;padding:5px;border-radius:4px;">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
