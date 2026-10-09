@@ -86,34 +86,71 @@ soc-log-monitor/
 
 ---
 
-⚙️ Installation & Setup
+## Installation and Setup
 
-1️⃣ Clone the repo
+### Prerequisites
 
-```
+- Python 3.10 or a compatible version
+- MongoDB running locally or an accessible MongoDB Atlas deployment
+- Git
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/sadath-shah/soc-log-monitor.git
 cd soc-log-monitor
 ```
 
-2️⃣ Install dependencies
+### 2. Create a virtual environment
 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
+
+On Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-3️⃣ Run the server
+### 4. Configure MongoDB
 
-```
+Ensure MongoDB is running and that the application's configured connection string points to your database.
+
+For local development, the connection may use a local MongoDB URI. For Atlas, configure the appropriate connection string using environment variables or the configuration mechanism supported by the application.
+
+Do not commit database credentials or secrets to GitHub.
+
+### 5. Start the application
+
+```bash
 python3 app.py
 ```
 
-4️⃣ Run log generator (optional)
+### 6. Open the dashboard
 
-```
+Visit the local URL shown by the Flask application. If it uses the default port, the dashboard should be available at:
+
+- Dashboard: `http://127.0.0.1:5000/`
+- Logs: `http://127.0.0.1:5000/logs`
+- Alerts: `http://127.0.0.1:5000/alerts`
+
+### 7. Generate sample logs
+
+In a separate terminal, activate the virtual environment and run:
+
+```bash
 python3 generator.py
 ```
 
----
+Use this step only if the generator is configured to submit logs to your running application.
 
 🌐 Access the App
 
