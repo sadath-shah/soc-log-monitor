@@ -91,7 +91,7 @@ soc-log-monitor/
 1️⃣ Clone the repo
 
 ```
-git clone https://github.com/your-username/soc-log-monitor.git
+git clone https://github.com/sadath-shah/soc-log-monitor.git
 cd soc-log-monitor
 ```
 
